@@ -4,7 +4,7 @@ import { GEOMATICK_URL, GEOMAZONE_URL, KERZATA_URL, LINKEDIN_URL, NAV, NOTEURBA_
 
 const EXTERNAL = [
   { href: GEOMAZONE_URL, label: "SAS GEOMAZONE", icon: Building2 },
-  { href: KERZATA_URL, label: "SAS KerZata", icon: Server },
+  { href: KERZATA_URL, label: "SAS KERZATA", icon: Server },
   { href: NOTEURBA_URL, label: "NoteUrba", icon: Landmark },
   { href: GEOMATICK_URL, label: "Blog Geomatick", icon: BookOpen },
   { href: LINKEDIN_URL, label: "LinkedIn", icon: Link2 },

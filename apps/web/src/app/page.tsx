@@ -107,9 +107,9 @@ export default async function HomePage() {
               <a href={GEOMAZONE_URL} className="font-semibold text-accent hover:underline" target="_blank" rel="noopener">
                 SAS GEOMAZONE
               </a>{" "}
-              fondée en 2021 et de{" "}
+              fondée en 2021 et de la{" "}
               <a href={KERZATA_URL} className="font-semibold text-accent hover:underline" target="_blank" rel="noopener">
-                KerZata
+                SAS KERZATA
               </a>
               , éditeur de plateformes SaaS, créée en 2026. J&apos;ai également été consultant de la Banque mondiale de 2020 à
               2026.
