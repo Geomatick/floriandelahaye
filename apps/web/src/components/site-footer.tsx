@@ -23,7 +23,7 @@ export function SiteFooter() {
             géographiques.
           </p>
           <p className="mt-3 flex items-center gap-2 text-sm">
-            <MapPin size={16} className="text-accent" aria-hidden /> Morbihan (Bretagne), France
+            <MapPin size={16} className="text-accent" aria-hidden /> Morbihan, Bretagne, France
           </p>
         </div>
         <nav aria-label="Plan du site">

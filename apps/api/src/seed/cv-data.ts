@@ -18,7 +18,7 @@ export const profile = {
     'données géographiques et la production cartographique automatisée. Président de la SAS GEOMAZONE depuis 2021 et ' +
     'de la SAS KERZATA, éditeur de plateformes SaaS B2B, depuis 2026 ; consultant indépendant en géomatique depuis 2017, ' +
     "j'ai été consultant de la Banque mondiale de 2020 à 2026.",
-  location: 'Morbihan (Bretagne), France',
+  location: 'Morbihan, Bretagne, France',
   email: 'contact@geomazone.com',
   linkedinUrl: 'https://www.linkedin.com/in/florian-delahaye-017514105/',
   companyName: 'SAS GEOMAZONE',
