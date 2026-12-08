@@ -1,0 +1,40 @@
+# Production (serveur Debian partagé avec immotaptap) : `bash deploy.sh`.
+#
+# Même organisation qu'immotaptap : conteneurs en réseau hôte, écoute sur
+# 127.0.0.1 uniquement, Apache relaie (apache/floriandelahaye.conf) ; la base
+# est le PostgreSQL existant du serveur (DATABASE_URL dans .env).
+# Ports : WEB_PORT (3060) et API_PORT (3061) du .env.
+name: floriandelahaye
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: floriandelahaye-api
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    network_mode: host
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.API_PORT+'/'+(process.env.API_PREFIX||'api')+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: floriandelahaye-web
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: ${WEB_PORT:-3060}
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy

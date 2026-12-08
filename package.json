@@ -1,0 +1,29 @@
+{
+  "name": "floriandelahaye",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site personnel de Florian DELAHAYE (monorepo API NestJS + Web Next.js)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build -w @floriandelahaye/shared && concurrently -k -n shared,api,web -c gray,blue,green \"npm:dev -w @floriandelahaye/shared\" \"npm:dev -w @floriandelahaye/api\" \"npm:dev -w @floriandelahaye/web\"",
+    "build": "npm run build -w @floriandelahaye/shared && npm run build -w @floriandelahaye/api && npm run build -w @floriandelahaye/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run prisma:migrate -w @floriandelahaye/api",
+    "db:deploy": "npm run prisma:deploy -w @floriandelahaye/api",
+    "db:seed": "npm run seed -w @floriandelahaye/api",
+    "db:studio": "npm run prisma:studio -w @floriandelahaye/api",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d",
+    "db:down": "docker compose -f docker-compose.dev.yml down"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6"
+  }
+}

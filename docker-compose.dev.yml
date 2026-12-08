@@ -1,0 +1,16 @@
+# Développement local uniquement (`npm run db:up`) : PostgreSQL sur 127.0.0.1:55439.
+# En production, la base est le PostgreSQL existant du serveur.
+name: floriandelahaye-dev
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: floriandelahaye
+      POSTGRES_PASSWORD: devpass
+      POSTGRES_DB: floriandelahaye
+    ports:
+      - "127.0.0.1:55439:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

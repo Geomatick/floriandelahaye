@@ -1,0 +1,6 @@
+# Fins de ligne Unix partout : deploy.sh tourne sur le serveur Debian.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary

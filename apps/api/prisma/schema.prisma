@@ -1,0 +1,140 @@
+// floriandelahaye.com — tables du site, dans le schéma de DATABASE_URL (?schema=site).
+// Le contenu (CV, publications, articles) est écrit par src/seed/seed.ts à chaque
+// déploiement : le dépôt Git reste la source de vérité. Seuls les messages de
+// contact sont des données propres à la production.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Articles de blog (repris de geomatick.com, lien canonique vers l'original).
+model Article {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       String
+  excerpt     String?
+  contentHtml String   @map("content_html")
+  coverImage  String?  @map("cover_image")
+  sourceUrl   String?  @map("source_url")
+  tags        String[] @default([])
+  published   Boolean  @default(true)
+  publishedAt DateTime @map("published_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([published, publishedAt(sort: Desc)])
+  @@map("article")
+}
+
+/// Profil (une seule ligne, id = 1).
+model Profile {
+  id                Int     @id @default(1)
+  fullName          String  @map("full_name")
+  headline          String
+  summary           String
+  location          String?
+  email             String
+  linkedinUrl       String? @map("linkedin_url")
+  companyName       String? @map("company_name")
+  companyUrl        String? @map("company_url")
+  blogUrl           String? @map("blog_url")
+  yearsOfExperience Int?    @map("years_of_experience")
+
+  @@map("profile")
+}
+
+model Experience {
+  id           Int      @id @default(autoincrement())
+  position     Int
+  period       String
+  location     String?
+  organization String
+  role         String
+  current      Boolean  @default(false)
+  summary      String?
+  highlights   String[] @default([])
+
+  @@map("experience")
+}
+
+model Education {
+  id          Int     @id @default(autoincrement())
+  position    Int
+  period      String?
+  institution String
+  degree      String
+  details     String?
+
+  @@map("education")
+}
+
+model SkillGroup {
+  id       Int      @id @default(autoincrement())
+  position Int
+  name     String
+  items    String[] @default([])
+
+  @@map("skill_group")
+}
+
+model Language {
+  id       Int    @id @default(autoincrement())
+  position Int
+  name     String
+  level    String
+
+  @@map("language")
+}
+
+/// Rubriques libres du CV (associations, enseignement, divers).
+model CvExtra {
+  id       Int    @id @default(autoincrement())
+  position Int
+  title    String
+  content  String
+
+  @@map("cv_extra")
+}
+
+enum PublicationCategory {
+  JOURNAL
+  INTERNATIONAL_CONFERENCE
+  NATIONAL_CONFERENCE
+  BOOK_CHAPTER
+  REPORT
+}
+
+model Publication {
+  id       Int                 @id @default(autoincrement())
+  position Int
+  category PublicationCategory
+  year     Int
+  authors  String
+  title    String
+  venue    String?
+  url      String?
+
+  @@map("publication")
+}
+
+/// Messages du formulaire de contact.
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String
+  ip        String?
+  userAgent String?  @map("user_agent")
+  mailed    Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt(sort: Desc)])
+  @@map("contact_message")
+}
