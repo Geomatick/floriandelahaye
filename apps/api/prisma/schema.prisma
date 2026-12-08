@@ -1,4 +1,4 @@
-// floriandelahaye.com — tables du site, dans le schéma de DATABASE_URL (?schema=site).
+// floriandelahaye.com - tables du site, dans le schéma de DATABASE_URL (?schema=site).
 // Le contenu (CV, publications, articles) est écrit par src/seed/seed.ts à chaque
 // déploiement : le dépôt Git reste la source de vérité. Seuls les messages de
 // contact sont des données propres à la production.

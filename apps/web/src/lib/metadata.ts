@@ -6,7 +6,7 @@ const SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Florian DELAHAYE — Docteur en géographie, expert SIG, télédétection et imagerie aérienne",
+  alt: "Florian DELAHAYE - Docteur en géographie, expert SIG, télédétection et imagerie aérienne",
 };
 
 /**

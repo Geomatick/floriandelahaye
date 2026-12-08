@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} — Docteur en géographie, expert SIG`, template: `%s | ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} - Docteur en géographie, expert SIG`, template: `%s | ${SITE_NAME}` },
   description:
     "Florian DELAHAYE, docteur en géographie et consultant en géomatique : SIG, télédétection, imagerie drone et bases PostGIS. Président de GEOMAZONE.",
   authors: [{ name: SITE_NAME, url: SITE_URL }],

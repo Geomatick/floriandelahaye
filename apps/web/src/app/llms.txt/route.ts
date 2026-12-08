@@ -32,7 +32,7 @@ export async function GET() {
     "",
     ...cv.experiences
       .slice(0, 8)
-      .map((e) => `- ${e.period} — ${e.role}, ${e.organization}${e.location ? ` (${e.location})` : ""}`),
+      .map((e) => `- ${e.period} - ${e.role}, ${e.organization}${e.location ? ` (${e.location})` : ""}`),
     "",
     "## Articles",
     "",

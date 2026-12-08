@@ -111,7 +111,7 @@ export function profilePage() {
     "@type": "ProfilePage",
     "@id": `${url("/curriculum-vitae")}#page`,
     url: url("/curriculum-vitae"),
-    name: `Curriculum Vitae — ${SITE_NAME}`,
+    name: `Curriculum Vitae - ${SITE_NAME}`,
     inLanguage: "fr-FR",
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
@@ -143,7 +143,7 @@ export function blogListing(articles: ArticleSummary[]) {
     "@type": "Blog",
     "@id": `${url("/articles")}#blog`,
     url: url("/articles"),
-    name: `Articles de géomatique — ${SITE_NAME}`,
+    name: `Articles de géomatique - ${SITE_NAME}`,
     inLanguage: "fr-FR",
     author: { "@id": PERSON_ID },
     blogPost: articles.map((a) => ({
@@ -161,7 +161,7 @@ export function publicationsCollection(publications: Publication[]) {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     url: url("/publications-scientifiques"),
-    name: `Publications scientifiques — ${SITE_NAME}`,
+    name: `Publications scientifiques - ${SITE_NAME}`,
     inLanguage: "fr-FR",
     about: { "@id": PERSON_ID },
     hasPart: publications.map((p) => ({

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 /** Image de partage par défaut (réseaux sociaux, messageries) : 1200 × 630. */
-export const alt = "Florian DELAHAYE — Docteur en géographie, expert SIG, télédétection et imagerie aérienne";
+export const alt = "Florian DELAHAYE - Docteur en géographie, expert SIG, télédétection et imagerie aérienne";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

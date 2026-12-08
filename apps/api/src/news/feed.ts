@@ -8,6 +8,7 @@ const text = (v: unknown): string | null => {
   if (typeof v === 'object') return text((v as Record<string, unknown>)['#text']);
   const s = String(v)
     .replace(/<[^>]+>/g, ' ')
+    .replace(/—/g, '-') // quadratin
     .replace(/\s+/g, ' ')
     .trim();
   return s || null;

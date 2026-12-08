@@ -25,7 +25,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { COMPANIES, GEOMAZONE_URL, KERZATA_URL, PORTRAIT, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: `${SITE_NAME} — Docteur en géographie, expert SIG`,
+  title: `${SITE_NAME} - Docteur en géographie, expert SIG`,
   description:
     "Florian DELAHAYE, docteur en géographie et consultant en géomatique (SIG, télédétection, drone, PostGIS). Président de GEOMAZONE et KerZata.",
   path: "/",

@@ -10,7 +10,7 @@ import type { PublicationCategory } from '../generated/prisma/enums.js';
 
 export const profile = {
   fullName: 'Florian DELAHAYE',
-  headline: 'Docteur en géographie — Expert SIG, télédétection et imagerie aérienne',
+  headline: 'Docteur en géographie - Expert SIG, télédétection et imagerie aérienne',
   summary:
     "Docteur en géographie, spécialiste des systèmes d'information géographique (SIG) et de la télédétection, " +
     "j'accompagne depuis 2009 institutions publiques, bailleurs internationaux et entreprises sur toute la chaîne " +
@@ -31,7 +31,7 @@ export const experiences = [
   {
     period: 'Depuis 04/2026',
     location: 'Erdeven (Morbihan, France)',
-    organization: 'SAS KERZATA — éditeur de plateformes SaaS B2B',
+    organization: 'SAS KERZATA - éditeur de plateformes SaaS B2B',
     role: 'Président fondateur',
     current: true,
     summary:
@@ -45,7 +45,7 @@ export const experiences = [
   {
     period: 'Depuis 2021',
     location: 'Erdeven (Morbihan, France)',
-    organization: "SAS GEOMAZONE — société de services et d'ingénierie géomatique",
+    organization: "SAS GEOMAZONE - société de services et d'ingénierie géomatique",
     role: 'Président fondateur',
     current: true,
     summary:
@@ -162,7 +162,7 @@ export const experiences = [
   {
     period: '08/2017 – 2021',
     location: 'France',
-    organization: 'Geomatick (consultant indépendant) — Algoé, Adéquation, Elanos, Circom',
+    organization: 'Geomatick (consultant indépendant) - Algoé, Adéquation, Elanos, Circom',
     role: 'Consultant géomaticien',
     current: false,
     summary: null,
@@ -206,7 +206,7 @@ export const education = [
   {
     period: '2009 – 2013',
     institution:
-      'Université Rennes 2 — laboratoire LETG-Rennes-COSTEL (UMR CNRS 6554) et Institut national de recherches spatiales (INPE, Brésil)',
+      'Université Rennes 2 - laboratoire LETG-Rennes-COSTEL (UMR CNRS 6554) et Institut national de recherches spatiales (INPE, Brésil)',
     degree: 'Doctorat de géographie (télédétection et SIG), mention Très Honorable',
     details:
       "Thèse : « Analyse comparative des différents produits satellitaires d'estimation des précipitations pour une meilleure gestion des ressources en eau en Amazonie brésilienne ».",

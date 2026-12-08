@@ -1,6 +1,6 @@
 #!/bin/bash
 # ═════════════════════════════════════════════════════════════════════════════
-#  Déploiement de floriandelahaye.com — serveur Debian partagé avec immotaptap.
+#  Déploiement de floriandelahaye.com - serveur Debian partagé avec immotaptap.
 #  Toute la configuration vient du .env à la racine (GIT_TOKEN compris).
 #
 #  Installation initiale (une seule fois), dans /var/www comme les autres applications :
@@ -89,7 +89,7 @@ for port in "$WEB_PORT" "$API_PORT"; do
     else
       die "le port $port est déjà pris par un autre programme :
   $OWNER
-Détail : sudo ss -ltnp | grep ':$port' — choisir un port libre dans .env (WEB_PORT/API_PORT)."
+Détail : sudo ss -ltnp | grep ':$port' - choisir un port libre dans .env (WEB_PORT/API_PORT)."
     fi
   else
     echo "Port $port libre."
@@ -117,7 +117,7 @@ wait_for() { # url, nom
     curl -sf -o /dev/null "$1" && { echo "$2 en ligne ($1)."; return 0; }
     sleep 2
   done
-  die "$2 ne répond pas sur $1 — docker compose logs $3"
+  die "$2 ne répond pas sur $1 - docker compose logs $3"
 }
 wait_for "http://127.0.0.1:${API_PORT}/${API_PREFIX}/health" "API" api
 wait_for "http://127.0.0.1:${WEB_PORT}/" "Site" web
