@@ -182,9 +182,7 @@ export default async function HomePage() {
             >
               <span className="flex items-start justify-between gap-4">
                 <span className="flex items-center gap-3">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-lg font-bold text-accent">
-                    {c.name.slice(0, 1)}
-                  </span>
+                  <Image src={c.logo} alt={`Logo ${c.legalName}`} width={56} height={56} unoptimized className="size-14 shrink-0" />
                   <span>
                     <span className="block text-lg font-semibold text-brand group-hover:text-brand-light">{c.legalName}</span>
                     <span className="block text-sm text-muted">{c.tagline}</span>

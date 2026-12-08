@@ -73,6 +73,7 @@ export function siteGraph() {
         name: c.name,
         legalName: c.legalName,
         url: c.url,
+        logo: url(c.logo),
         description: c.description,
         foundingDate: c.since,
         founder: { "@id": PERSON_ID },

@@ -237,7 +237,7 @@ export default async function CvPage() {
               )}
               {COMPANIES.map((c) => (
                 <li key={c.id} className="flex items-start gap-2">
-                  <Building2 size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                  <Image src={c.logo} alt="" width={20} height={20} unoptimized className="mt-0.5 size-5 shrink-0" />
                   <span>
                     Président de{" "}
                     <a href={c.url} target="_blank" rel="noopener" className="font-semibold text-brand-light hover:underline">
