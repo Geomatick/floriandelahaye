@@ -56,7 +56,7 @@ body {
 }
 .hero-zoom {
   transform-origin: 55% 45%;
-  animation: zoom-fond 14s linear infinite alternate;
+  animation: zoom-fond 8s ease-in-out infinite alternate;
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) {
