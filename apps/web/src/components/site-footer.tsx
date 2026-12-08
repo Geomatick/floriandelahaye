@@ -1,13 +1,14 @@
-import { BookOpen, Building2, Compass, Landmark, Link2, Mail, MapPin, Server } from "lucide-react";
+import { Compass, Mail, MapPin } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { GEOMATICK_URL, GEOMAZONE_URL, KERZATA_URL, LINKEDIN_URL, NAV, NOTEURBA_URL, SITE_NAME } from "@/lib/site";
 
 const EXTERNAL = [
-  { href: GEOMAZONE_URL, label: "SAS GEOMAZONE", icon: Building2 },
-  { href: KERZATA_URL, label: "SAS KERZATA", icon: Server },
-  { href: NOTEURBA_URL, label: "NoteUrba", icon: Landmark },
-  { href: GEOMATICK_URL, label: "Blog Geomatick", icon: BookOpen },
-  { href: LINKEDIN_URL, label: "LinkedIn", icon: Link2 },
+  { href: GEOMAZONE_URL, label: "SAS GEOMAZONE", logo: "/images/logos/geomazone.svg" },
+  { href: KERZATA_URL, label: "SAS KERZATA", logo: "/images/logos/kerzata.svg" },
+  { href: NOTEURBA_URL, label: "NoteUrba", logo: "/images/logos/noteurba.svg" },
+  { href: GEOMATICK_URL, label: "Blog Geomatick", logo: "/images/logos/geomatick.webp" },
+  { href: LINKEDIN_URL, label: "LinkedIn", logo: "/images/logos/linkedin.svg" },
 ];
 
 export function SiteFooter() {
@@ -44,13 +45,13 @@ export function SiteFooter() {
             {EXTERNAL.map((item) => (
               <li key={item.href}>
                 <a href={item.href} target="_blank" rel="noopener" className="inline-flex items-center gap-2 hover:text-accent">
-                  <item.icon size={15} aria-hidden /> {item.label}
+                  <Image src={item.logo} alt="" width={20} height={20} unoptimized className="size-5 object-contain" /> {item.label}
                 </a>
               </li>
             ))}
             <li>
               <a href="mailto:contact@geomazone.com" className="inline-flex items-center gap-2 hover:text-accent">
-                <Mail size={15} aria-hidden /> contact@geomazone.com
+                <Mail size={20} className="p-0.5" aria-hidden /> contact@geomazone.com
               </a>
             </li>
           </ul>
