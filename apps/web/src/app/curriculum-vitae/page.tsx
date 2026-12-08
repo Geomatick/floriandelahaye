@@ -13,7 +13,6 @@ import {
   Globe2,
   GraduationCap,
   Languages,
-  Link2,
   Mail,
   Map,
   MapPin,
@@ -229,7 +228,7 @@ export default async function CvPage() {
               </li>
               {profile.linkedinUrl && (
                 <li className="flex items-start gap-2">
-                  <Link2 size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                  <Image src="/images/logos/linkedin.svg" alt="" width={20} height={20} unoptimized className="mt-0.5 size-5 shrink-0" />
                   <a href={profile.linkedinUrl} target="_blank" rel="noopener" className="text-brand-light hover:underline">
                     LinkedIn
                   </a>

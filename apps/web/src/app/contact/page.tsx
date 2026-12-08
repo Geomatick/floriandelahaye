@@ -1,4 +1,4 @@
-import { Building2, Clock, GraduationCap, Link2, Mail, Map, MapPin, MessageSquare, Plane, Satellite, Users } from "lucide-react";
+import { Building2, Clock, GraduationCap, Mail, Map, MapPin, MessageSquare, Plane, Satellite, Users } from "lucide-react";
 import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
@@ -63,7 +63,7 @@ export default async function ContactPage() {
               </li>
               {profile.linkedinUrl && (
                 <li className="flex items-start gap-2">
-                  <Link2 size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                  <Image src="/images/logos/linkedin.svg" alt="" width={20} height={20} unoptimized className="mt-0.5 size-5 shrink-0" />
                   <a href={profile.linkedinUrl} target="_blank" rel="noopener" className="text-brand-light hover:underline">
                     LinkedIn
                   </a>
