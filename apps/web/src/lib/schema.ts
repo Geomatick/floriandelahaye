@@ -4,13 +4,13 @@
  *  2. rien qui ne soit visible sur le site (CV, pages, liens).
  */
 import type { ArticleSummary, Publication } from "@floriandelahaye/shared";
-import { GEOMATICK_URL, GEOMAZONE_URL, LINKEDIN_URL, PORTRAIT, SITE_NAME, SITE_URL } from "./site";
+import { COMPANIES, GEOMATICK_URL, LINKEDIN_URL, PORTRAIT, SITE_NAME, SITE_URL } from "./site";
 
 export const url = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const GEOMAZONE_ID = `${SITE_URL}/#geomazone`;
+export const companyId = (id: string) => `${SITE_URL}/#${id}`;
 
 /** Graphe rendu sur toutes les pages par le layout : la personne, sa société, le site. */
 export function siteGraph() {
@@ -27,10 +27,10 @@ export function siteGraph() {
         image: url(PORTRAIT),
         jobTitle: "Docteur en géographie, expert SIG, télédétection et imagerie aérienne",
         description:
-          "Consultant en géomatique depuis 2017, président de la SAS GEOMAZONE, spécialiste des systèmes d'information géographique (SIG), de la télédétection et de l'imagerie drone.",
+          "Consultant en géomatique depuis 2017, président des SAS GEOMAZONE et KERZATA, spécialiste des systèmes d'information géographique (SIG), de la télédétection et de l'imagerie drone.",
         email: "mailto:contact@geomazone.com",
         address: { "@type": "PostalAddress", addressRegion: "Morbihan, Bretagne", addressCountry: "FR" },
-        worksFor: { "@id": GEOMAZONE_ID },
+        worksFor: COMPANIES.map((c) => ({ "@id": companyId(c.id) })),
         hasCredential: [
           {
             "@type": "EducationalOccupationalCredential",
@@ -62,19 +62,22 @@ export function siteGraph() {
           "Infrastructure de données géographiques",
           "Cartographie",
           "WebSIG",
+          "SaaS",
         ],
         knowsLanguage: ["fr", "en", "pt", "es"],
         sameAs: [LINKEDIN_URL, GEOMATICK_URL],
       },
-      {
+      ...COMPANIES.map((c) => ({
         "@type": "Organization",
-        "@id": GEOMAZONE_ID,
-        name: "GEOMAZONE",
-        legalName: "SAS GEOMAZONE",
-        url: GEOMAZONE_URL,
-        foundingDate: "2021",
+        "@id": companyId(c.id),
+        name: c.name,
+        legalName: c.legalName,
+        url: c.url,
+        description: c.description,
+        foundingDate: c.since,
         founder: { "@id": PERSON_ID },
-      },
+        address: { "@type": "PostalAddress", addressLocality: "Erdeven", postalCode: "56410", addressCountry: "FR" },
+      })),
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,

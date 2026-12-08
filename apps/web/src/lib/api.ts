@@ -1,5 +1,5 @@
 import "server-only";
-import type { Article, ArticleSummary, Cv, Publication } from "@floriandelahaye/shared";
+import type { Article, ArticleSummary, Cv, NewsItem, Publication } from "@floriandelahaye/shared";
 import { connection } from "next/server";
 
 /**
@@ -24,3 +24,5 @@ export const getArticles = (limit = 50) => get<ArticleSummary[]>(`/articles?limi
 export const getArticle = (slug: string) => get<Article>(`/articles/${encodeURIComponent(slug)}`);
 export const getCv = () => get<Cv>("/cv");
 export const getPublications = () => get<Publication[]>("/publications");
+/** Actualités GEOMAZONE ; liste vide si l'API ou le flux est indisponible (bloc non essentiel). */
+export const getNews = (limit = 20) => get<NewsItem[]>(`/news?limit=${limit}`).catch(() => [] as NewsItem[]);

@@ -1,9 +1,11 @@
-import { BookOpen, Building2, Compass, Link2, Mail, MapPin } from "lucide-react";
+import { BookOpen, Building2, Compass, Landmark, Link2, Mail, MapPin, Server } from "lucide-react";
 import Link from "next/link";
-import { GEOMATICK_URL, GEOMAZONE_URL, LINKEDIN_URL, NAV, SITE_NAME } from "@/lib/site";
+import { GEOMATICK_URL, GEOMAZONE_URL, KERZATA_URL, LINKEDIN_URL, NAV, NOTEURBA_URL, SITE_NAME } from "@/lib/site";
 
 const EXTERNAL = [
   { href: GEOMAZONE_URL, label: "SAS GEOMAZONE", icon: Building2 },
+  { href: KERZATA_URL, label: "SAS KerZata", icon: Server },
+  { href: NOTEURBA_URL, label: "NoteUrba", icon: Landmark },
   { href: GEOMATICK_URL, label: "Blog Geomatick", icon: BookOpen },
   { href: LINKEDIN_URL, label: "LinkedIn", icon: Link2 },
 ];

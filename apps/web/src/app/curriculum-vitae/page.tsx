@@ -32,7 +32,7 @@ import { PageHeader } from "@/components/page-header";
 import { getCv, getPublications } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumb, profilePage } from "@/lib/schema";
-import { PORTRAIT } from "@/lib/site";
+import { COMPANIES, PORTRAIT } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Curriculum Vitae",
@@ -234,17 +234,17 @@ export default async function CvPage() {
                   </a>
                 </li>
               )}
-              {profile.companyName && profile.companyUrl && (
-                <li className="flex items-start gap-2">
+              {COMPANIES.map((c) => (
+                <li key={c.id} className="flex items-start gap-2">
                   <Building2 size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
                   <span>
                     Président de{" "}
-                    <a href={profile.companyUrl} target="_blank" rel="noopener" className="font-semibold text-brand-light hover:underline">
-                      {profile.companyName}
+                    <a href={c.url} target="_blank" rel="noopener" className="font-semibold text-brand-light hover:underline">
+                      {c.legalName}
                     </a>
                   </span>
                 </li>
-              )}
+              ))}
             </ul>
             <Link
               href="/contact"

@@ -5,6 +5,7 @@ import { ArticlesModule } from './articles/articles.module.js';
 import { ContactModule } from './contact/contact.module.js';
 import { CvModule } from './cv/cv.module.js';
 import { HealthModule } from './health/health.module.js';
+import { NewsModule } from './news/news.module.js';
 import { CoreModule } from './prisma/core.module.js';
 import { PublicationsModule } from './publications/publications.module.js';
 
@@ -16,6 +17,7 @@ import { PublicationsModule } from './publications/publications.module.js';
     CvModule,
     PublicationsModule,
     ContactModule,
+    NewsModule,
     HealthModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

@@ -9,6 +9,7 @@ import {
   Globe2,
   GraduationCap,
   Map,
+  Newspaper,
   Plane,
   Satellite,
   Send,
@@ -18,14 +19,15 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { ArticleCard } from "@/components/article-card";
-import { getArticles } from "@/lib/api";
+import { NewsCard } from "@/components/news-card";
+import { getArticles, getNews } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
-import { GEOMAZONE_URL, PORTRAIT, SITE_NAME } from "@/lib/site";
+import { COMPANIES, GEOMAZONE_URL, KERZATA_URL, PORTRAIT, SITE_NAME } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: `${SITE_NAME} — Docteur en géographie, expert SIG`,
   description:
-    "Florian DELAHAYE, docteur en géographie et consultant en géomatique : SIG, télédétection, imagerie drone et bases PostGIS. Président de GEOMAZONE.",
+    "Florian DELAHAYE, docteur en géographie et consultant en géomatique (SIG, télédétection, drone, PostGIS). Président de GEOMAZONE et KerZata.",
   path: "/",
   absoluteTitle: true,
 });
@@ -66,7 +68,7 @@ const EXPERTISES = [
 const FIGURES = [
   { icon: CalendarCheck, value: "17 ans", label: "d'expérience en géomatique" },
   { icon: Award, value: "2017", label: "consultant indépendant" },
-  { icon: Building2, value: "2021", label: "création de GEOMAZONE" },
+  { icon: Building2, value: "2", label: "sociétés fondées : GEOMAZONE et KerZata" },
   { icon: Globe2, value: "4 pays", label: "d'Afrique de l'Ouest accompagnés" },
 ];
 
@@ -77,7 +79,7 @@ const SHORTCUTS = [
 ];
 
 export default async function HomePage() {
-  const articles = await getArticles(3);
+  const [articles, news] = await Promise.all([getArticles(3), getNews(3)]);
 
   return (
     <>
@@ -105,7 +107,12 @@ export default async function HomePage() {
               <a href={GEOMAZONE_URL} className="font-semibold text-accent hover:underline" target="_blank" rel="noopener">
                 SAS GEOMAZONE
               </a>{" "}
-              fondée en 2021. J&apos;ai également été consultant de la Banque mondiale de 2020 à 2026.
+              fondée en 2021 et de{" "}
+              <a href={KERZATA_URL} className="font-semibold text-accent hover:underline" target="_blank" rel="noopener">
+                KerZata
+              </a>
+              , éditeur de plateformes SaaS, créée en 2026. J&apos;ai également été consultant de la Banque mondiale de 2020 à
+              2026.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -160,6 +167,45 @@ export default async function HomePage() {
         </p>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 py-10">
+        <h2 className="flex items-center gap-2 text-2xl font-bold text-brand">
+          <Building2 size={24} className="text-accent" aria-hidden /> Mes sociétés
+        </h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {COMPANIES.map((c) => (
+            <a
+              key={c.id}
+              href={c.url}
+              target="_blank"
+              rel="noopener"
+              className="group flex flex-col rounded-xl border border-black/5 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <span className="flex items-start justify-between gap-4">
+                <span className="flex items-center gap-3">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-lg font-bold text-accent">
+                    {c.name.slice(0, 1)}
+                  </span>
+                  <span>
+                    <span className="block text-lg font-semibold text-brand group-hover:text-brand-light">{c.legalName}</span>
+                    <span className="block text-sm text-muted">{c.tagline}</span>
+                  </span>
+                </span>
+                <ArrowRight size={18} className="mt-1 shrink-0 text-brand-light transition group-hover:translate-x-1" aria-hidden />
+              </span>
+              <span className="mt-4 text-sm leading-relaxed text-foreground/85">{c.description}</span>
+              <span className="mt-4 flex flex-wrap gap-2 text-xs font-medium text-brand">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand/5 px-2.5 py-1">
+                  <Award size={12} aria-hidden /> {c.role}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand/5 px-2.5 py-1">
+                  <CalendarCheck size={12} aria-hidden /> Depuis {c.since}
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-5 py-10" aria-label="Accès rapides">
         <div className="grid gap-4 sm:grid-cols-3">
           {SHORTCUTS.map(({ href, icon: Icon, title, text }) => (
@@ -179,9 +225,27 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {news.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 py-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="flex items-center gap-2 text-2xl font-bold text-brand">
+              <Newspaper size={24} className="text-accent" aria-hidden /> Actualités de GEOMAZONE
+            </h2>
+            <Link href="/actualites" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-light hover:underline">
+              Toutes les actualités <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {news.map((n) => (
+              <NewsCard key={n.url} item={n} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {articles.length > 0 && (
         <section className="mx-auto max-w-6xl px-5 py-14">
-          <div className="flex items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="flex items-center gap-2 text-2xl font-bold text-brand">
               <BookOpen size={24} className="text-accent" aria-hidden /> Derniers articles
             </h2>

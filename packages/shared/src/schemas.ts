@@ -127,3 +127,19 @@ export interface ApiErrorBody {
   message: string | string[];
   errors?: { path: string; message: string }[];
 }
+
+// ─── Actualités (flux RSS externes : GEOMAZONE…) ───────────────────────────────
+
+export const newsItemSchema = z.object({
+  title: z.string(),
+  url: z.string(),
+  summary: z.string().nullable(),
+  publishedAt: z.iso.datetime({ offset: true }).nullable(),
+  source: z.string(),
+});
+export type NewsItem = z.infer<typeof newsItemSchema>;
+
+export const newsQuerySchema = z.object({
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+});
+export type NewsQuery = z.infer<typeof newsQuerySchema>;

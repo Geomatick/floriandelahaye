@@ -15,8 +15,9 @@ export const profile = {
     "Docteur en géographie, spécialiste des systèmes d'information géographique (SIG) et de la télédétection, " +
     "j'accompagne depuis 2009 institutions publiques, bailleurs internationaux et entreprises sur toute la chaîne " +
     "géomatique : de l'acquisition (satellite, drone, terrain) à la diffusion web, en passant par les bases de " +
-    'données géographiques et la production cartographique automatisée. Président de la SAS GEOMAZONE depuis 2021, ' +
-    "consultant indépendant en géomatique depuis 2017, j'ai été consultant de la Banque mondiale de 2020 à 2026.",
+    'données géographiques et la production cartographique automatisée. Président de la SAS GEOMAZONE depuis 2021 et ' +
+    'de la SAS KERZATA, éditeur de plateformes SaaS B2B, depuis 2026 ; consultant indépendant en géomatique depuis 2017, ' +
+    "j'ai été consultant de la Banque mondiale de 2020 à 2026.",
   location: 'Morbihan (Bretagne), France',
   email: 'contact@geomazone.com',
   linkedinUrl: 'https://www.linkedin.com/in/florian-delahaye-017514105/',
@@ -27,6 +28,34 @@ export const profile = {
 };
 
 export const experiences = [
+  {
+    period: 'Depuis 04/2026',
+    location: 'Erdeven (Morbihan, France)',
+    organization: 'SAS KERZATA — éditeur de plateformes SaaS B2B',
+    role: 'Président fondateur',
+    current: true,
+    summary:
+      "Conception, édition et exploitation de plateformes SaaS B2B : données en temps réel et automatisation des flux métier.",
+    highlights: [
+      "NoteUrba (noteurba.fr) : notes de renseignements d'urbanisme pour toute parcelle cadastrale en France, à partir du " +
+        "Géoportail de l'urbanisme, du cadastre et des bases de l'État.",
+      'Architecture, développement et hébergement des plateformes sur serveurs en France.',
+    ],
+  },
+  {
+    period: 'Depuis 2021',
+    location: 'Erdeven (Morbihan, France)',
+    organization: "SAS GEOMAZONE — société de services et d'ingénierie géomatique",
+    role: 'Président fondateur',
+    current: true,
+    summary:
+      "Infrastructures de données géographiques ouvertes, traitement d'imagerie satellitaire, apprentissage automatique au " +
+      'service des territoires et formations SIG.',
+    highlights: [
+      'Agrément Crédit d’Impôt Innovation (2026-2030).',
+      'Organisme de formation enregistré (n° 53561036756).',
+    ],
+  },
   {
     period: '2025',
     location: 'Mauritanie',

@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, CalendarDays, Clock, ExternalLink, Tag, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ExternalLink, Tag, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -43,8 +43,6 @@ export async function generateMetadata({ params }: PageProps<"/articles/[slug]">
 
 export default async function ArticlePage({ params }: PageProps<"/articles/[slug]">) {
   const article = await load((await params).slug);
-  const words = article.contentHtml.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 220));
 
   return (
     <article className="mx-auto max-w-3xl px-5 py-10">
@@ -64,9 +62,6 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
           <span className="inline-flex items-center gap-1.5">
             <CalendarDays size={15} aria-hidden />
             <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock size={15} aria-hidden /> {minutes} min de lecture
           </span>
           <span className="inline-flex items-center gap-1.5">
             <UserRound size={15} aria-hidden /> {SITE_NAME}
@@ -90,31 +85,39 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
         </div>
       )}
 
-      {/* Contenu HTML assaini à l'import (balises et attributs en liste blanche). */}
+      {/* Extrait (deux premiers paragraphes, HTML assaini à l'import) : l'article complet est sur geomatick.com. */}
       <div
-        className="article-content prose prose-slate mt-10 max-w-none prose-headings:scroll-mt-24 prose-headings:text-brand prose-a:text-brand-light prose-img:rounded-lg"
+        className="article-content prose prose-slate mt-10 max-w-none text-lg prose-a:text-brand-light"
         dangerouslySetInnerHTML={{ __html: article.contentHtml }}
       />
 
-      <aside className="mt-12 flex items-center gap-4 rounded-xl border border-black/5 bg-white p-5 shadow-sm">
+      {article.sourceUrl && (
+        <div className="relative mt-8 overflow-hidden rounded-2xl bg-brand p-6 text-white shadow-md sm:p-8">
+          <BookOpen size={120} className="pointer-events-none absolute -right-6 -top-6 text-white/5" aria-hidden />
+          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent">
+            <BookOpen size={16} aria-hidden /> La suite sur Geomatick
+          </p>
+          <p className="mt-2 text-lg font-semibold">L&apos;article complet, avec ses illustrations et ses commentaires, est publié sur le blog Geomatick.</p>
+          <a
+            href={article.sourceUrl}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-brand shadow hover:brightness-105 sm:w-auto"
+          >
+            Lire l&apos;article complet <ExternalLink size={18} aria-hidden />
+          </a>
+        </div>
+      )}
+
+      <aside className="mt-10 flex items-center gap-4 rounded-xl border border-black/5 bg-white p-5 shadow-sm">
         <Image src={PORTRAIT} alt="" width={64} height={64} className="size-16 shrink-0 rounded-full object-cover" />
         <div className="text-sm">
           <p className="font-semibold text-brand">{SITE_NAME}</p>
           <p className="text-muted">Docteur en géographie, consultant en géomatique et fondateur du blog Geomatick.</p>
           <Link href="/curriculum-vitae" className="mt-1 inline-flex items-center gap-1 font-medium text-brand-light hover:underline">
-            <UserRound size={14} aria-hidden /> Voir le CV
+            <UserRound size={14} aria-hidden /> Voir le CV <ArrowRight size={14} aria-hidden />
           </Link>
         </div>
       </aside>
 
-      {article.sourceUrl && (
-        <p className="mt-4 flex flex-wrap items-center gap-1 rounded-lg border border-black/5 bg-white p-4 text-sm text-muted">
-          <BookOpen size={16} className="text-accent" aria-hidden /> Article publié à l&apos;origine sur le blog Geomatick :{" "}
-          <a href={article.sourceUrl} className="inline-flex items-center gap-1 font-medium text-brand-light hover:underline" target="_blank" rel="noopener">
-            lire et commenter l&apos;original <ExternalLink size={14} />
-          </a>
-        </p>
-      )}
     </article>
   );
 }

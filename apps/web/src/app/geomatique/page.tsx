@@ -11,6 +11,7 @@ import {
   Plane,
   Presentation,
   Rocket,
+  Server,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -64,6 +65,11 @@ const TIMELINE: { year: string; icon: LucideIcon; text: string }[] = [
     year: "2021",
     icon: Building2,
     text: "Je crée la SAS GEOMAZONE, qui remplace la micro-entreprise Geomatick : SIG communaux à Mayotte, SIG foncier de l'EPF PACA, plateforme Karthesys…",
+  },
+  {
+    year: "2026",
+    icon: Server,
+    text: "Je fonde KerZata, éditeur de plateformes SaaS B2B (données en temps réel, automatisation des flux métier), dont NoteUrba : la note de renseignements d'urbanisme de toute parcelle en France.",
   },
   {
     year: "Aujourd'hui",

@@ -17,6 +17,9 @@ const envSchema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   MAIL_FROM: z.string().default('no-reply@floriandelahaye.com'),
+
+  /** Flux RSS des actualités de GEOMAZONE (page /actualites du site). */
+  NEWS_FEED_URL: z.url().default('https://geomazone.com/feed'),
 });
 
 export type Env = z.infer<typeof envSchema>;
