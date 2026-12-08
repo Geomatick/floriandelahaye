@@ -32,6 +32,7 @@ import { PageHeader } from "@/components/page-header";
 import { getCv, getPublications } from "@/lib/api";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumb, profilePage } from "@/lib/schema";
+import { LanguageFlag } from "@/components/flag";
 import { COMPANIES, PORTRAIT } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -262,7 +263,7 @@ export default async function CvPage() {
               {cv.languages.map((l) => (
                 <li key={l.id} className="flex justify-between gap-4">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <Globe2 size={14} className="text-brand-light" aria-hidden /> {l.name}
+                    <LanguageFlag language={l.name} /> {l.name}
                   </span>
                   <span className="text-right text-muted">{l.level}</span>
                 </li>
