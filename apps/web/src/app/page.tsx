@@ -84,8 +84,8 @@ export default async function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden">
-        <Image src="/images/hero.webp" alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand/95 via-brand/80 to-brand/30" />
+        <Image src="/images/hero.webp" alt="" fill priority sizes="100vw" className="hero-zoom -z-10 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-brand/95 via-brand/80 to-brand/30" />
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-20 sm:py-28 md:flex-row md:items-center">
           <Image
             src={PORTRAIT}

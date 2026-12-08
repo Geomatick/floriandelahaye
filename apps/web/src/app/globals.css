@@ -44,3 +44,23 @@ body {
   display: block;
   overflow-x: auto;
 }
+
+/* Image de fond de l'accueil : lent zoom continu (comme geomazone.com) */
+@keyframes zoom-fond {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.18) translate(-1.5%, -1%);
+  }
+}
+.hero-zoom {
+  transform-origin: 55% 45%;
+  animation: zoom-fond 14s linear infinite alternate;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom {
+    animation: none;
+  }
+}
