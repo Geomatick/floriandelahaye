@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactInputSchema, type ApiErrorBody, type ContactInput } from "@floriandelahaye/shared";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, AtSign, CheckCircle2, Loader2, MessageSquare, Send, Type, UserRound } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -74,14 +74,16 @@ export function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="text-sm font-medium">
+          <label htmlFor="contact-name" className="flex items-center gap-1.5 text-sm font-medium">
+            <UserRound size={15} className="text-brand-light" aria-hidden />
             Nom
           </label>
           <input type="text" autoComplete="name" className={inputClass} {...field("name")} />
           {error("name")}
         </div>
         <div>
-          <label htmlFor="contact-email" className="text-sm font-medium">
+          <label htmlFor="contact-email" className="flex items-center gap-1.5 text-sm font-medium">
+            <AtSign size={15} className="text-brand-light" aria-hidden />
             E-mail
           </label>
           <input type="email" autoComplete="email" className={inputClass} {...field("email")} />
@@ -89,14 +91,16 @@ export function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="contact-subject" className="text-sm font-medium">
+        <label htmlFor="contact-subject" className="flex items-center gap-1.5 text-sm font-medium">
+          <Type size={15} className="text-brand-light" aria-hidden />
           Objet
         </label>
         <input type="text" className={inputClass} {...field("subject")} />
         {error("subject")}
       </div>
       <div>
-        <label htmlFor="contact-message" className="text-sm font-medium">
+        <label htmlFor="contact-message" className="flex items-center gap-1.5 text-sm font-medium">
+          <MessageSquare size={15} className="text-brand-light" aria-hidden />
           Message
         </label>
         <textarea rows={7} className={inputClass} {...field("message")} />
@@ -109,8 +113,8 @@ export function ContactForm() {
       </div>
 
       {status?.kind === "error" && (
-        <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-          {status.message}
+        <p role="alert" className="flex items-start gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+          <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden /> {status.message}
         </p>
       )}
 
