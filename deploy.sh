@@ -3,9 +3,10 @@
 #  Déploiement de floriandelahaye.com — serveur Debian partagé avec immotaptap.
 #  Toute la configuration vient du .env à la racine (GIT_TOKEN compris).
 #
-#  Installation initiale (une seule fois) :
-#    git clone https://<GIT_TOKEN>@github.com/Geomatick/floriandelahaye.git /home/ptitflodel/floriandelahaye_app
-#    cd /home/ptitflodel/floriandelahaye_app && git remote set-url origin https://github.com/Geomatick/floriandelahaye.git
+#  Installation initiale (une seule fois), dans /var/www comme les autres applications :
+#    sudo mkdir -p /var/www/floriandelahaye && sudo chown "$USER": /var/www/floriandelahaye
+#    git clone https://<GIT_TOKEN>@github.com/Geomatick/floriandelahaye.git /var/www/floriandelahaye
+#    cd /var/www/floriandelahaye && git remote set-url origin https://github.com/Geomatick/floriandelahaye.git
 #    cp .env.example .env && nano .env
 #    bash deploy.sh --apache        # build + démarrage + vhost Apache + certificat
 #

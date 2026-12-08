@@ -66,9 +66,10 @@ Ports déjà pris sur le serveur : 3001-3003 (gîte), 3010/3011 (immotaptap), 54
 sudo -u postgres psql -c "CREATE ROLE floriandelahaye LOGIN PASSWORD 'motdepasse-solide';"
 sudo -u postgres psql -c "CREATE DATABASE floriandelahaye OWNER floriandelahaye;"
 
-# 2. Code et configuration
-git clone https://<GIT_TOKEN>@github.com/Geomatick/floriandelahaye.git /home/ptitflodel/floriandelahaye_app
-cd /home/ptitflodel/floriandelahaye_app
+# 2. Code et configuration, dans /var/www comme les autres applications du serveur
+sudo mkdir -p /var/www/floriandelahaye && sudo chown "$USER": /var/www/floriandelahaye
+git clone https://<GIT_TOKEN>@github.com/Geomatick/floriandelahaye.git /var/www/floriandelahaye
+cd /var/www/floriandelahaye
 git remote set-url origin https://github.com/Geomatick/floriandelahaye.git   # ne pas garder le jeton dans .git/config
 cp .env.example .env && nano .env
 
@@ -82,7 +83,7 @@ bash deploy.sh --apache
 ### Mises à jour
 
 ```bash
-bash /home/ptitflodel/floriandelahaye_app/deploy.sh
+bash /var/www/floriandelahaye/deploy.sh
 ```
 
 Le script vérifie `.env` et les ports, puis fait `git pull` (avec `GIT_TOKEN`, sans l'enregistrer). Il reconstruit ensuite les images, applique `prisma migrate deploy`, lance le seed et redémarre les conteneurs. Il termine en vérifiant que `/api/health` et le site répondent.
